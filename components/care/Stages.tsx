@@ -79,7 +79,7 @@ export default function Stages() {
         const dim = picked.length > 0 && !picked.includes(s.id);
         return (
           <article key={s.id} id={s.id} data-stage aria-labelledby={`${s.id}-h`} className={`scroll-mt-40 transition-opacity duration-500 ${dim ? "opacity-30" : ""} ${n % 2 ? "bg-surface" : ""}`}>
-            <div className="wrap grid gap-10 py-[clamp(4rem,8vw,6.5rem)] lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div className="wrap grid gap-10 py-section lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
               <div className="lg:sticky lg:top-44 lg:self-start">
                 <p data-age aria-hidden="true" className="f-head text-[clamp(5rem,15vw,12rem)] font-medium leading-[0.8] tracking-[-0.05em] text-brand">
                   {s.ages}

@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           { src: "/photos/team-monitor.jpg", alt: "", pos: "50% 40%" },
         ]}
       />
-      <Reveal id="policy" labelledBy="policy-h" className="py-[clamp(4rem,9vw,7rem)]">
+      <Reveal id="policy" labelledBy="policy-h" className="py-section">
         <div className="wrap">
           <h2 id="policy-h" className="sr-only">
             Privacy policy

@@ -57,7 +57,7 @@ export default function WhoToAsk() {
   const [i, setI] = useState(0);
   const c = CHOICES[i];
   return (
-    <Reveal id="who-to-ask" labelledBy="ask-h" className="bg-surface py-[clamp(5rem,10vw,8rem)]">
+    <Reveal id="who-to-ask" labelledBy="ask-h" className="bg-surface py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <h2 id="ask-h" className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium tracking-[-0.03em]">

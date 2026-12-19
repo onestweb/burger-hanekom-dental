@@ -32,12 +32,12 @@ import { TREATMENTS } from "@/lib/content";
 const TITLE = "Care for every age";
 const TEXT = "General dentistry for the whole family. Every treatment starts with a check-up and a plan you understand.";
 const ROWS: { id: string; pics: string[] }[] = [
-  { id: "check-up", pics: ["dentist-patient-light", "face-shield-exam", "clip-1"] },
-  { id: "cleaning", pics: ["hygienist-explaining", "smile-photo", "patient-chair-view"] },
-  { id: "fillings", pics: ["dentist-loupes", "braces-closeup", "microscope-treatment"] },
-  { id: "crowns", pics: ["two-dentists-scan", "dentist-loupes", "clip-1"] },
-  { id: "children", pics: ["patient-chair-view", "smile-photo", "hygienist-explaining"] },
-  { id: "dentures", pics: ["hygienist-explaining", "two-dentists-scan", "surgery-room-team"] },
+  { id: "check-up", pics: ["teen-chat", "lamp-adjust", "clip-1"] },
+  { id: "cleaning", pics: ["team-xray", "teen-model", "teen-brush"] },
+  { id: "fillings", pics: ["xray-teen", "pair-a", "team-monitor"] },
+  { id: "crowns", pics: ["team-monitor", "xray-teen", "clip-1"] },
+  { id: "children", pics: ["teen-brush", "teen-model", "team-xray"] },
+  { id: "dentures", pics: ["team-xray", "team-monitor", "senior-check"] },
 ];
 
 /* ==================================================================
@@ -52,7 +52,7 @@ export default function Services() {
   });
 
   return (
-    <section ref={ref} id="services" aria-labelledby="services-h" className="bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="services" aria-labelledby="services-h" className="bg-surface py-section">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <h2 id="services-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium tracking-[-0.03em]">

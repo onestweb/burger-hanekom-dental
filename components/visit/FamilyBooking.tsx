@@ -73,11 +73,11 @@ export default function FamilyBooking() {
   const field = "min-h-13 w-full rounded-[16px] bg-white px-4 text-[16px] outline-none ring-2 ring-transparent transition focus:ring-brand";
 
   return (
-    <section id="contact" aria-labelledby="book-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section id="contact" aria-labelledby="book-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="book-h" className="text-[clamp(2.4rem,4.8vw,4.2rem)] font-medium tracking-[-0.03em]">
+          <h2 id="book-h" className="text-[clamp(2.2rem,3.6vw,3.4rem)] font-medium tracking-[-0.03em]">
             Book everyone in one go
           </h2>
           <p className="mt-5 max-w-sm text-[18px] text-muted">

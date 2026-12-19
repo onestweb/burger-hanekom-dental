@@ -52,7 +52,7 @@ export default function FirstVisit() {
   });
 
   return (
-    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="visit-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium tracking-[-0.03em]">

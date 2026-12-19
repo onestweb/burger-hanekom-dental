@@ -19,7 +19,7 @@ type Props = { id: string; title: string; items: { q: string; a: string }[] };
 export default function Questions({ id, title, items }: Props) {
   const [i, setI] = useState(0);
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className="py-[clamp(5rem,10vw,8rem)]">
+    <Reveal id={id} labelledBy={`${id}-h`} className="py-section">
       <div className="wrap">
         <h2 id={`${id}-h`} className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium tracking-[-0.03em]">
           {title}

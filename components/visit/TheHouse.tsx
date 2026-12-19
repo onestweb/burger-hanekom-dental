@@ -49,7 +49,7 @@ export default function TheHouse() {
   });
 
   return (
-    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-surface py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-surface py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="flex flex-col justify-between gap-10">
           <div>

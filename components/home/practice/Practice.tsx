@@ -27,7 +27,7 @@ import { DOCTORS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const OPENING = ["A family practice,", "run by a family of dentists."];
+const OPENING = ["A family practice,", "run by family."];
 const BODY = [
   "Burger & Hanekom is a general dental practice at 211 Koppie Alleen Road in Doorn. Four dentists share the building, the records and the same way of working, so whoever you see already knows your history.",
   "We look after whole families here: children's first check-ups, grandparents' dentures, and everything in between. Every visit starts with a proper look and a plan explained in plain words, with the cost before the work.",
@@ -48,7 +48,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-[clamp(6rem,13vw,11rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-section">
       <div className="wrap grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
         <div>
           <h2 id="practice-h" className="text-[clamp(2.4rem,5.2vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.03em]">
