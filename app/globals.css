@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Burger & Hanekom Dentists. Brand source: the eucalyptus molar outline (#2E6B5E) becomes --brand, the sage smile inside it (#7FAE97) --accent. Mint-mist steps the sections; corners are soft like the molar's four cusps. */
+:root {
+  --on-dark: #bfe2d0; /* the light accent used on dark grounds */
+  --brand: #2e6b5e;
+  --accent: #7fae97;
+  --brand-hover: #245649;
+  --brand-light: #eaf3ef;
+  --accent-hover: #6a9a83;
+  --accent-light: #e3efe8;
+  --background: #fbfdfc;
+  --foreground: #16201d;
+  --surface: #eaf3ef;
+  --surface-hover: #dcebe3;
+  --white: #ffffff;
+  --muted: #4d5e58;
+  --border: #d3e4dc;
+  --border-strong: #b3cfc2;
+  --header-background: #16201d;
+  --header-foreground: #ffffff;
+  --focus-ring: #2e6b5e;
+  --shape-control: 999px;
+  --shape-card: 28px;
+  --shape-media: 24px;
+  --container: 84rem;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-shade: color-mix(in oklch, #16201d 55%, transparent);
+  --wa-bg: #16201d;
+  --wa-fg: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-white: var(--white);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-header-background: var(--header-background);
+  --color-header-foreground: var(--header-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-media: var(--shape-media);
+  --ease-site: var(--motion-ease);
+  --font-sans: var(--font-body-face);
+  --font-head: var(--font-heading-face);
+  --font-body: var(--font-body-face);
+}
+
+@layer base {
+  html { font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
+  body { background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: var(--font-heading-face), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--foreground); }
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer utilities {
+  .f-head { font-family: var(--font-heading-face), sans-serif; }
+  .f-body { font-family: var(--font-body-face), sans-serif; }
+  .wrap { margin-inline: auto; max-width: var(--container); padding-inline: var(--gutter); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* WhatsApp / assistant launcher breathing, off under reduced motion */
+@keyframes wa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.wa-breathe { animation: wa-breathe 3.2s var(--motion-ease) infinite; }
+/* chat typing dots: a soft fade while an answer is coming, never a bounce */
+@keyframes typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Hero curtain: if the script never runs, it still gets out of the way */
+@keyframes curtain-fail { to { visibility: hidden; } }
+.curtain { animation: curtain-fail 0s 6s forwards; }
