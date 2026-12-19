@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Four dentists, one family practice in Welkom`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   robots: SITE.verified ? undefined : { index: false, follow: false },
-  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/two-dentists-scan.jpg"] },
+  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/team-monitor.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#16201d" };

@@ -64,7 +64,7 @@ export default function Services() {
         <ul className="mt-14">
           {items.map(({ id, t, pics }) => (
             <li data-row key={id}>
-              <Link href={`/treatments#${id}`} className="group grid items-center gap-4 py-5 md:grid-cols-[1fr_auto] md:gap-10">
+              <Link href={`/care#${id}`} className="group grid items-center gap-4 py-5 md:grid-cols-[1fr_auto] md:gap-10">
                 <span>
                   <span className="f-head block text-[clamp(1.9rem,3.6vw,3.3rem)] font-medium leading-[1.02] tracking-[-0.025em] transition-colors duration-500 group-hover:italic group-hover:text-brand group-focus-visible:italic">
                     {t.name}
@@ -89,7 +89,7 @@ export default function Services() {
           ))}
         </ul>
         <div className="mt-12">
-          <Button href="/treatments">Every treatment</Button>
+          <Button href="/care">Every treatment</Button>
         </div>
       </div>
     </section>

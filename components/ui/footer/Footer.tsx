@@ -90,7 +90,7 @@ export default function Footer() {
             </dl>
           </div>
         </div>
-        <p aria-hidden="true" className="mt-16 text-[clamp(2.6rem,9.6vw,9.5rem)] leading-[0.9]">
+        <p aria-hidden="true" className="mt-16 text-[clamp(2.2rem,9vw,9.5rem)] leading-[0.9]">
           <Logo />
         </p>
         <div className="flex flex-col gap-4 py-8 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">

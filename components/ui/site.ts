@@ -61,17 +61,17 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About the practice", href: "/#practice" },
-  { label: "Treatments", href: "/treatments" },
-  { label: "Contact", href: "/contact" },
+  { label: "Four doctors", href: "/doctors" },
+  { label: "Care by age", href: "/care" },
+  { label: "Your visit", href: "/visit" },
 ] as const;
 
 export const FOOTER_LINKS: { label: string; href: string }[] = [
+  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Your first visit", href: "/#first-visit" },
-  { label: "Meet the dentists", href: "/#dentist" },
-  { label: "Questions", href: "/#faq" },
+  { label: "Book the family", href: "/visit#book" },
+  { label: "Who should I ask for?", href: "/doctors#who-to-ask" },
+  { label: "The week's hours", href: "/visit#find-us" },
   { label: "Privacy", href: "/privacy" },
 ];
 

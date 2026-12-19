@@ -30,7 +30,7 @@ import { useNavbar } from "./useNavbar";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const CTA = { label: "Request a visit", href: "/contact#book" };
+const CTA = { label: "Request a visit", href: "/visit#book" };
 
 /* ==================================================================
    2. NAVBAR
@@ -44,11 +44,11 @@ export default function Navbar() {
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-full" : ""}`}>
         <div className={`transition-colors duration-500 ease-site ${clear ? "bg-transparent text-white" : "bg-white text-foreground"} ${nav.menuOpen ? "!bg-transparent !text-white" : ""}`}>
           <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
-            <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[30px] leading-none" aria-label="Burger & Hanekom Dentists, home">
+            <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[26px] leading-none sm:text-[30px]" aria-label="Burger & Hanekom Dentists, home">
               <Logo tone={clear || nav.menuOpen ? "light" : "dark"} />
             </Link>
             <ul className="hidden items-center gap-8 lg:flex">
-              {NAV_LINKS.filter((l) => l.href !== "/").map((l) => (
+              {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={(e) => nav.go(e, l.href)} aria-current={nav.current(l.href)} className="relative py-3 text-[16px] font-medium">
                     {l.label}

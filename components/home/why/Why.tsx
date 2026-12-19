@@ -28,10 +28,10 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Why families stay with us";
 const REASONS = [
-  { title: "Someone who knows you", text: "Four dentists share your records, so whoever you see already knows your history and your teeth.", src: "/photos/two-dentists-scan.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%", bg: "#eaf3ef", fg: "#16201d" },
-  { title: "Room for the whole family", text: "Children, parents and grandparents in one practice, often booked one after the other.", src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant explaining treatment to an older patient", pos: "40% 40%", bg: "#cfe3d8", fg: "#16201d" },
-  { title: "A plan in plain words", text: "We show you what we found and explain each option and its cost before anything is done.", src: "/photos/dentist-patient-light.jpg", alt: "A dentist talking to a patient under the light", pos: "60% 40%", bg: "#2e6b5e", fg: "#ffffff" },
-  { title: "Care that keeps going", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/smile-photo.jpg", alt: "A dentist photographing a patient's smile", pos: "50% 40%", bg: "#16201d", fg: "#ffffff" },
+  { title: "Someone who knows you", text: "Four dentists share your records, so whoever you see already knows your history and your teeth.", src: "/photos/team-monitor.jpg", alt: "Two dentists going through a patient's X-ray on screen", pos: "50% 40%", bg: "#eaf3ef", fg: "#16201d" },
+  { title: "Room for the whole family", text: "Children, parents and grandparents in one practice, often booked one after the other.", src: "/photos/team-xray.jpg", alt: "Dentists talking a patient through his X-ray", pos: "40% 40%", bg: "#cfe3d8", fg: "#16201d" },
+  { title: "A plan in plain words", text: "We show you what we found and explain each option and its cost before anything is done.", src: "/photos/teen-chat.jpg", alt: "A dentist talking a young patient through his visit", pos: "60% 40%", bg: "#2e6b5e", fg: "#ffffff" },
+  { title: "Care that keeps going", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/teen-model.jpg", alt: "A dentist showing a teenager how to brush on a model", pos: "50% 40%", bg: "#16201d", fg: "#ffffff" },
 ];
 
 /* ==================================================================

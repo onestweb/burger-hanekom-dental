@@ -64,8 +64,8 @@ export default function BookingBand({
             <Button href={whatsappHref("Hi Burger & Hanekom, I'd like to book an appointment.")} external variant="sage" size="lg">
               WhatsApp us
             </Button>
-            <a href="/contact" className="py-2 text-[17px] font-semibold underline decoration-[#bfe2d0] decoration-2 underline-offset-[6px]">
-              Contact page
+            <a href="/visit" className="py-2 text-[17px] font-semibold underline decoration-[#bfe2d0] decoration-2 underline-offset-[6px]">
+              Book a visit
             </a>
           </div>
         </div>

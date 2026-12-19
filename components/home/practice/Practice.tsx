@@ -71,7 +71,7 @@ export default function Practice() {
             <p className="f-head text-[22px] italic text-muted">
               With care, {DOCTORS.map((d) => d.short.split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1")}
             </p>
-            <Button href="/treatments">Our treatments</Button>
+            <Button href="/care">Our treatments</Button>
           </div>
         </div>
 

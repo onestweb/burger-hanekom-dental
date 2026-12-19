@@ -31,10 +31,10 @@ import { VISIT_STEPS } from "@/lib/content";
    ================================================================== */
 const TITLE = "Your first visit";
 const PHOTOS = [
-  { src: "/photos/patient-chair-view.jpg", alt: "A patient settling into the chair", pos: "50% 50%" },
-  { src: "/photos/hygienist-explaining.jpg", alt: "A patient talking with the dental team", pos: "40% 40%" },
-  { src: "/photos/two-dentists-scan.jpg", alt: "Dentists checking each tooth", pos: "50% 40%" },
-  { src: "/photos/dentist-patient-light.jpg", alt: "A dentist explaining the options", pos: "60% 40%" },
+  { src: "/photos/lamp-adjust.jpg", alt: "A dentist adjusting the light over a patient", pos: "50% 50%" },
+  { src: "/photos/team-xray.jpg", alt: "The dentists talking a patient through his X-ray", pos: "40% 40%" },
+  { src: "/photos/team-monitor.jpg", alt: "Dentists looking at an X-ray on screen", pos: "50% 40%" },
+  { src: "/photos/teen-chat.jpg", alt: "A dentist explaining the options to a patient", pos: "60% 40%" },
 ];
 
 /* ==================================================================
@@ -67,7 +67,7 @@ export default function FirstVisit() {
             ))}
           </ol>
           <div className="mt-10 hidden lg:block">
-            <Button href="/contact">Book your first visit</Button>
+            <Button href="/visit">Book your first visit</Button>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export default function FirstVisit() {
           ))}
         </ol>
         <div className="lg:hidden">
-          <Button href="/contact">Book your first visit</Button>
+          <Button href="/visit">Book your first visit</Button>
         </div>
       </div>
     </section>
