@@ -13,6 +13,9 @@
    Client references: Lazman Studio editorial layouts, kopp
    "Parallax" (keep it subtle, it gives a flat page depth).
 
+   The two paragraphs light up word by word as they scroll past
+   (after Framer "Reveal Text On Scroll").
+
    Sections in this file:
      1. CONTENT
      2. SECTION
@@ -21,6 +24,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
+import ScrollWords from "@/components/fx/ScrollWords";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { DOCTORS } from "@/lib/content";
 
@@ -61,10 +65,8 @@ export default function Practice() {
             ))}
           </h2>
           <div data-body className="mt-12 grid gap-8 md:grid-cols-2">
-            {BODY.map((b, i) => (
-              <p data-up key={b.slice(0, 20)} className={`text-[18px] leading-[1.65] ${i === 0 ? "first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--font-heading-face)] first-letter:text-[4.6rem] first-letter:leading-[0.8] first-letter:text-brand" : ""}`}>
-                {b}
-              </p>
+            {BODY.map((b) => (
+              <ScrollWords key={b.slice(0, 20)} text={b} className="text-[20px] leading-[1.6]" />
             ))}
           </div>
           <div data-up className="mt-10 flex flex-wrap items-end justify-between gap-8">

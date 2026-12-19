@@ -1,18 +1,17 @@
 "use client";
 
 /* ==================================================================
-   05 CARE AND SERVICES
+   04 CARE FOR EVERY AGE
    ------------------------------------------------------------------
    <Services />  id="services"
 
-   Rows that grow their pictures. Each treatment is a row with its
-   name in the serif and a little strip of three small photos at the
-   end. Hover or focus a row and its name turns italic and teal while
-   the photos open out, larger, as if the row were a drawer of
-   pictures; the one-line summary slides in under the name. On phones
-   the photos sit small under each name.
-   Client reference: kopp services "Griflan" (hovering a row enlarges
-   the images and reveals more of them).
+   The fan (after Framer "Interactive Fan Card"). Six photo cards are
+   held like a hand of cards, fanned from one point below. Pointing
+   at a card, tapping it, or using the arrows lifts it out of the
+   hand, straightens it and brings it to the front; the treatment it
+   stands for is written beside the hand with its time and a link to
+   the full explanation. As the section arrives the hand deals itself
+   open from a single stack.
 
    Sections in this file:
      1. CONTENT
@@ -21,7 +20,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { TREATMENTS } from "@/lib/content";
@@ -31,13 +30,13 @@ import { TREATMENTS } from "@/lib/content";
    ================================================================== */
 const TITLE = "Care for every age";
 const TEXT = "General dentistry for the whole family. Every treatment starts with a check-up and a plan you understand.";
-const ROWS: { id: string; pics: string[] }[] = [
-  { id: "check-up", pics: ["teen-chat", "lamp-adjust", "clip-1"] },
-  { id: "cleaning", pics: ["team-xray", "teen-model", "teen-brush"] },
-  { id: "fillings", pics: ["xray-teen", "pair-a", "team-monitor"] },
-  { id: "crowns", pics: ["team-monitor", "xray-teen", "clip-1"] },
-  { id: "children", pics: ["teen-brush", "teen-model", "team-xray"] },
-  { id: "dentures", pics: ["team-xray", "team-monitor", "senior-check"] },
+const CARDS: { id: string; pic: string; pos?: string }[] = [
+  { id: "check-up", pic: "teen-chat", pos: "60% 40%" },
+  { id: "cleaning", pic: "teen-brush" },
+  { id: "fillings", pic: "xray-teen" },
+  { id: "crowns", pic: "team-monitor" },
+  { id: "children", pic: "teen-model" },
+  { id: "dentures", pic: "senior-check" },
 ];
 
 /* ==================================================================
@@ -45,51 +44,69 @@ const ROWS: { id: string; pics: string[] }[] = [
    ================================================================== */
 export default function Services() {
   const ref = useRef<HTMLElement | null>(null);
-  const items = ROWS.map((r) => ({ ...r, t: TREATMENTS.find((t) => t.id === r.id)! })).filter((r) => r.t);
+  const [on, setOn] = useState(0);
+  const n = CARDS.length;
+  const t = TREATMENTS.find((x) => x.id === CARDS[on].id)!;
 
   useGsap(ref, (root) => {
-    gsap.from(root.querySelectorAll("[data-row]"), { autoAlpha: 0, y: 40, duration: 1, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: root.querySelector("ul"), start: "top 82%", once: true } });
+    gsap.from(root.querySelectorAll("[data-card]"), { rotate: 0, x: 0, y: 60, autoAlpha: 0, duration: 1.3, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: root.querySelector("[data-hand]"), start: "top 80%", once: true } });
+    gsap.from(root.querySelectorAll("[data-up]"), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: root, start: "top 75%", once: true } });
   });
 
+  const go = (d: number) => setOn((v) => (v + d + n) % n);
+
   return (
-    <section ref={ref} id="services" aria-labelledby="services-h" className="bg-surface py-section">
-      <div className="wrap">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-          <h2 id="services-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium tracking-[-0.03em]">
-            {TITLE}
-          </h2>
-          <p className="max-w-md text-[18px] text-muted">{TEXT}</p>
+    <section ref={ref} id="services" aria-labelledby="services-h" className="overflow-x-clip bg-surface py-section">
+      <div className="wrap grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div data-hand className="relative mx-auto h-[27rem] w-full max-w-[40rem] sm:h-[34rem]" onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
+          {CARDS.map((c, i) => {
+            const off = i - (n - 1) / 2;
+            const active = i === on;
+            const tr = TREATMENTS.find((x) => x.id === c.id)!;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                data-card
+                onMouseEnter={() => setOn(i)}
+                onFocus={() => setOn(i)}
+                onClick={() => setOn(i)}
+                aria-label={tr.name}
+                aria-pressed={active}
+                className="absolute bottom-6 left-1/2 aspect-[3/4] w-[42%] max-w-[15rem] origin-[50%_170%] overflow-hidden rounded-[22px] transition-[transform,box-shadow] duration-700 ease-site"
+                style={{
+                  transform: `translateX(-50%) rotate(${active ? 0 : off * 11}deg) translateY(${active ? -56 : Math.abs(off) * 6}px) scale(${active ? 1.12 : 1})`,
+                  zIndex: active ? 20 : 10 - Math.abs(Math.round(off)),
+                  boxShadow: active ? "0 30px 60px -24px rgba(22,32,29,.5)" : "none",
+                }}
+              >
+                <Image src={`/photos/${c.pic}.jpg`} alt="" fill sizes="220px" className="object-cover" style={{ objectPosition: c.pos ?? "50% 40%" }} />
+                <span className="absolute inset-x-0 bottom-0 bg-[rgba(22,32,29,.6)] px-3 py-2 text-left text-[14px] font-semibold text-white">{tr.name.split(" and ")[0]}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <ul className="mt-14">
-          {items.map(({ id, t, pics }) => (
-            <li data-row key={id}>
-              <Link href={`/care#${id}`} className="group grid items-center gap-4 py-5 md:grid-cols-[1fr_auto] md:gap-10">
-                <span>
-                  <span className="f-head block text-[clamp(1.9rem,3.6vw,3.3rem)] font-medium leading-[1.02] tracking-[-0.025em] transition-colors duration-500 group-hover:italic group-hover:text-brand group-focus-visible:italic">
-                    {t.name}
-                  </span>
-                  <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-site group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
-                    <span className="overflow-hidden">
-                      <span className="block pt-2 text-[17px] text-muted">
-                        {t.short} <span className="text-foreground">{t.time}.</span>
-                      </span>
-                    </span>
-                  </span>
-                </span>
-                <span aria-hidden="true" className="flex gap-2">
-                  {pics.map((p, k) => (
-                    <span key={p + k} className="relative block h-14 w-11 overflow-hidden rounded-[10px] transition-[width,height] duration-700 ease-site md:h-16 md:w-12 md:group-hover:h-32 md:group-hover:w-24 md:group-focus-visible:h-32 md:group-focus-visible:w-24" style={{ transitionDelay: `${k * 50}ms` }}>
-                      <Image src={`/photos/${p}-sm.jpg`} alt="" fill sizes="96px" className="object-cover" />
-                    </span>
-                  ))}
-                </span>
+        <div>
+          <h2 id="services-h" data-up className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium tracking-[-0.03em]">{TITLE}</h2>
+          <p data-up className="mt-4 max-w-md text-[18px] text-muted">{TEXT}</p>
+          <div data-up className="mt-10 rounded-[28px] bg-background p-7" aria-live="polite">
+            <p className="text-[15px] font-semibold text-brand">{t.time}</p>
+            <h3 className="mt-2 text-[28px] font-medium leading-tight tracking-[-0.02em]">{t.name}</h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t.long}</p>
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <Link href={`/care#${t.id}`} className="text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">
+                More about this
               </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12">
-          <Button href="/care">Every treatment</Button>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => go(-1)} aria-label="Previous treatment" className="grid size-11 place-items-center rounded-full bg-surface text-[20px] transition-colors hover:bg-surface-hover">←</button>
+                <button type="button" onClick={() => go(1)} aria-label="Next treatment" className="grid size-11 place-items-center rounded-full bg-foreground text-[20px] text-background transition-transform active:scale-95">→</button>
+              </div>
+            </div>
+          </div>
+          <div data-up className="mt-8">
+            <Button href="/care">Every treatment</Button>
+          </div>
         </div>
       </div>
     </section>

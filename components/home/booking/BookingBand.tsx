@@ -12,9 +12,12 @@
    still glows softly through.
    Client reference: kopp footers "Frosted glass footer" (the CTA
    shrinks as you scroll, then the footer slides over it with a blur).
+   Behind the words, a field of mint dots swells where the pointer
+   passes (after Framer "Dot Grid Background").
    ================================================================== */
 
 import Image from "next/image";
+import DotField from "@/components/fx/DotField";
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
@@ -41,9 +44,10 @@ export default function BookingBand({
 
   return (
     <section ref={ref} id="book-now" aria-labelledby="book-now-h" className="relative z-0 h-svh min-h-[36rem] p-2.5 pb-28 sm:p-3.5 sm:pb-28">
-      <div data-card className="relative size-full overflow-hidden rounded-[28px] text-white">
+      <div data-card className="pointer-events-auto relative size-full overflow-hidden rounded-[28px] text-white">
         <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: photo.pos }} />
         <div className="absolute inset-0 bg-[rgba(22,32,29,.55)]" />
+        <DotField className="absolute inset-0 size-full" color="#bfe2d0" gap={30} reach={170} />
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-14">
           <h2 id="book-now-h" className="text-[clamp(3rem,8vw,7.6rem)] font-medium leading-[0.95] tracking-[-0.035em]">
             {[words.slice(0, half).join(" "), words.slice(half).join(" ")].filter(Boolean).map((l, i) => (
