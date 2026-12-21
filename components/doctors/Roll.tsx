@@ -9,16 +9,17 @@
    the board in the waiting room. Each row carries its doctor's mint
    tone from the home page. As a row crosses the middle of the screen
    it opens from the left and its name slides in from its side;
-   hovering a row on desktop lifts a round monogram out of it.
-   No portraits: the practice has not supplied any, and no stranger is
-   ever shown as one of the doctors.
+   hovering a row on desktop lifts its round portrait.
+   The portraits are stock stand-ins (lib/samples.ts), marked as such.
 
    TO CONFIRM: full names, qualifications and each doctor's focus.
    ================================================================== */
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { DOCTORS } from "@/lib/content";
+import { TEAM } from "@/lib/samples";
 
 /* ==================================================================
    1. CONTENT
@@ -55,11 +56,12 @@ export default function Roll() {
                 {d.name}
               </p>
               <div className={`flex items-center gap-5 ${i % 2 ? "lg:order-1 lg:flex-row-reverse" : ""}`}>
-                <span aria-hidden="true" className="f-head grid size-20 shrink-0 place-items-center rounded-full text-[28px] font-semibold transition-transform duration-500 ease-site group-hover:-translate-y-2 group-hover:scale-110" style={{ background: INK[i], color: TONES[i] }}>
-                  {d.short.split(" ").map((w) => w[0]).join("")}
+                <span className="relative size-28 shrink-0 overflow-hidden rounded-[28px] transition-transform duration-500 ease-site group-hover:-translate-y-2 group-hover:scale-110 lg:size-36">
+                  <Image src={TEAM[i].photo} alt="Stand-in portrait of a dentist" fill sizes="9rem" className="object-cover" style={{ objectPosition: TEAM[i].pos }} />
                 </span>
                 <p className="w-[13rem] text-[16px] leading-snug opacity-85">
                   {d.note}. Ask for {d.short} by name in your request.
+                  <span className="mt-1 block text-[14px]">Sample photo</span>
                 </p>
               </div>
             </div>

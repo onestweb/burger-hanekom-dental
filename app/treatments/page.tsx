@@ -7,6 +7,7 @@ import BookingBand from "@/components/home/booking/BookingBand";
 import SlatHero from "@/components/inner/SlatHero";
 import Questions from "@/components/visit/Questions";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -27,6 +28,7 @@ export default function TreatmentsPage() {
         ]}
       />
       <Stages />
+      <BeforeAfter />
       <Questions id="treatment-questions" title="Before you book a treatment" items={TREATMENT_FAQ} />
       <BookingBand title="Start with an assessment." text="Tell us what's going on. The dentist examines you first and then explains the options." />
     </>
