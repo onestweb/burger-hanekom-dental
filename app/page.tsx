@@ -14,6 +14,8 @@ import FamilyBooking from "@/components/visit/FamilyBooking";
 import Questions from "@/components/visit/Questions";
 import TheHouse from "@/components/visit/TheHouse";
 import { HOME_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
+import Reviews from "@/components/samples/Reviews";
 
 export default function Home() {
   return (
@@ -22,8 +24,10 @@ export default function Home() {
       <Practice />
       <Dentist />
       <Services />
+      <BeforeAfter />
       <Why />
       <FirstVisit />
+      <Reviews />
       <FamilyBooking />
       <TheHouse />
       <Questions id="questions" title="Common questions" items={HOME_FAQ} />
