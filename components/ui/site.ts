@@ -23,8 +23,8 @@
 export const SITE = {
   name: "Burger & Hanekom Dentists",
   short: "Burger & Hanekom",
-  tagline: "Four dentists, one family practice in Doorn.",
-  description: "Burger & Hanekom, 211 Koppie Alleen Road, Doorn, Welkom. Four dentists under one roof for the whole family: check-ups, fillings, crowns, extractions and more. Call 057 352 1782.",
+  tagline: "Four dentists, one practice in Doorn.",
+  description: "Burger & Hanekom Dentists, 211 Koppie Alleen Road, Doorn, Welkom. Meet the four dentists, read about the treatments and request an appointment for one person or more. Call 057 352 1782.",
   url: "https://burgerhanekom.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
   street: "211 Koppie Alleen Road",
@@ -35,7 +35,7 @@ export const SITE = {
   addressLine: "211 Koppie Alleen Road, Doorn",
   maps: "https://www.google.com/maps/search/?api=1&query=211+Koppie+Alleen+Road,+Doorn,+Welkom",
   mapEmbed: "https://www.google.com/maps?q=211+Koppie+Alleen+Road,+Doorn,+Welkom&output=embed",
-  landmark: "On Koppie Alleen Road in Doorn, with parking at the practice", // CONFIRM
+  landmark: "On Koppie Alleen Road in Doorn", // CONFIRM
   phone: { display: "057 352 1782", tel: "+27573521782" }, // from the practice's Google listing
   email: "reception@burgerhanekom.co.za", // CONFIRM: demo address
   whatsapp: {
@@ -48,10 +48,10 @@ export const SITE = {
     {days: "Sat", closed: true},
     {days: "Sun", closed: true},
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
   dentist: {
     name: "Dr Henro Burger", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
 };
@@ -61,17 +61,20 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Four doctors", href: "/doctors" },
-  { label: "Care by age", href: "/care" },
-  { label: "Your visit", href: "/visit" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Book the family", href: "/visit#book" },
-  { label: "Who should I ask for?", href: "/doctors#who-to-ask" },
-  { label: "The week's hours", href: "/visit#find-us" },
+  { label: "The four dentists", href: "/about#dentists" },
+  { label: "Which dentist to ask for", href: "/about#who-to-ask" },
+  { label: "Hours and map", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

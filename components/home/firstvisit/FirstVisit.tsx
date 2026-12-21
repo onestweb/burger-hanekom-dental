@@ -28,7 +28,7 @@ import { VISIT_STEPS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Your first visit";
-const TEXT = "Four steps, none of them rushed. Open one to see what happens.";
+const TEXT = "Four steps, from your first message to a decision. Open one to see what happens.";
 const PHOTOS = [
   { src: "/photos/lamp-adjust.jpg", alt: "A dentist adjusting the light over a patient", pos: "50% 50%" },
   { src: "/photos/team-xray.jpg", alt: "The dentists talking a patient through his X-ray", pos: "40% 40%" },
@@ -91,7 +91,7 @@ export default function FirstVisit() {
             })}
           </ul>
           <div data-up className="mt-10">
-            <Button href="/visit">Book your first visit</Button>
+            <Button href="/#book">Book your first visit</Button>
           </div>
         </div>
 

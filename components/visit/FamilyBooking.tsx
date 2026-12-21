@@ -1,15 +1,14 @@
 "use client";
 
 /* ==================================================================
-   BOOK THE FAMILY (visit page)
+   REQUEST A VISIT, FOR ONE OR MORE (Home page)
    ------------------------------------------------------------------
    <FamilyBooking />  id="contact" (the assistant steps aside over it),
    with an anchor at #book for every "Book" button on the site.
 
-   A family practice gets family bookings, so the form books people,
-   not a person. The visitor starts with themselves, then adds a
-   child, a parent or a partner: each person is a mint card with a
-   name, an age group and a reason, and can be removed again. Below
+   The form takes people, not a person. The visitor starts with
+   themselves and can add anyone else who needs a visit: each person
+   is a mint card with a name and a reason, and can be removed again. Below
    the people come the shared details reception needs: contact number,
    preferred day, how to reply and consent. Sending opens WhatsApp
    with everyone listed; the site stores nothing and sends nothing to
@@ -25,16 +24,15 @@ import { openWhatsApp } from "@/lib/wa";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const AGES = ["Under 13", "13 to 19", "Adult", "Over 65"];
-const REASONS = ["Check-up", "Clean", "Toothache", "Filling or broken tooth", "Dentures", "Something else"];
+const REASONS = ["Check-up", "Not sure, assessment please", "Cleaning", "Toothache", "Broken tooth", "Missing teeth", "Something else"];
 const METHODS = ["WhatsApp", "Phone call"];
-type Person = { key: number; name: string; age: string; reason: string };
+type Person = { key: number; name: string; reason: string };
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function FamilyBooking() {
-  const [people, setPeople] = useState<Person[]>([{ key: 0, name: "", age: "Adult", reason: "Check-up" }]);
+  const [people, setPeople] = useState<Person[]>([{ key: 0, name: "", reason: "Check-up" }]);
   const [days, setDays] = useState<ReturnType<typeof nextOpenDays>>([]);
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
@@ -46,7 +44,7 @@ export default function FamilyBooking() {
   }, []);
 
   const set = (k: number, patch: Partial<Person>) => setPeople((p) => p.map((x) => (x.key === k ? { ...x, ...patch } : x)));
-  const add = () => setPeople((p) => [...p, { key: Date.now(), name: "", age: "Under 13", reason: "Check-up" }]);
+  const add = () => setPeople((p) => [...p, { key: Date.now(), name: "", reason: "Check-up" }]);
   const remove = (k: number) => setPeople((p) => p.filter((x) => x.key !== k));
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -59,8 +57,8 @@ export default function FamilyBooking() {
     if (!f.get("consent")) return setErr("Please tick the box so we may use these details to reply.");
     setErr("");
     openWhatsApp([
-      `Hi ${SITE.name}, I'd like to book ${people.length > 1 ? `${people.length} people` : "an appointment"}.`,
-      ...people.map((p, n) => `${n + 1}. ${p.name.trim()} (${p.age}): ${p.reason}`),
+      `Hi ${SITE.name}, I'd like to request ${people.length > 1 ? `appointments for ${people.length} people` : "an appointment"}.`,
+      ...people.map((p, n) => `${n + 1}. ${p.name.trim()}: ${p.reason}`),
       `Number: ${v("phone")}`,
       `Preferred day: ${v("day") || "Any day"}`,
       v("doctor") && `Doctor: ${v("doctor")}`,
@@ -78,10 +76,10 @@ export default function FamilyBooking() {
       <div className="wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="book-h" className="text-[clamp(2.2rem,3.6vw,3.4rem)] font-medium tracking-[-0.03em]">
-            Book everyone in one go
+            Request an appointment
           </h2>
           <p className="mt-5 max-w-sm text-[18px] text-muted">
-            Add each person who needs a visit. Reception replies on WhatsApp or by phone to confirm the times, back to back where they can.
+            For yourself, or for several of you. This is a request: reception checks the diary and replies to confirm which times are possible.
           </p>
           <p className="f-head mt-10 text-[clamp(3rem,7vw,5.5rem)] font-medium leading-none tracking-[-0.04em] text-brand" aria-live="polite">
             {people.length} <span className="text-[0.4em] tracking-normal text-foreground">{people.length === 1 ? "person" : "people"}</span>
@@ -90,7 +88,7 @@ export default function FamilyBooking() {
 
         {sent ? (
           <div className="rounded-card bg-surface p-8 sm:p-12" role="status">
-            <p className="f-head text-[30px] font-medium">WhatsApp is opening with your family&rsquo;s request.</p>
+            <p className="f-head text-[30px] font-medium">WhatsApp is opening with your request.</p>
             <p className="mt-4 text-[18px]">Tap send, and reception will reply with times. If WhatsApp didn&rsquo;t open, call {SITE.phone.display}.</p>
             <button type="button" onClick={() => setSent(false)} className="mt-8 min-h-11 font-semibold text-brand underline underline-offset-4">
               Change the request
@@ -114,16 +112,6 @@ export default function FamilyBooking() {
                       Name
                       <input value={p.name} onChange={(e) => set(p.key, { name: e.target.value })} autoComplete={n === 0 ? "name" : "off"} className={field} />
                     </label>
-                    <fieldset className="grid gap-2">
-                      <legend className="mb-2 text-[15px] font-medium">Age</legend>
-                      <div className="flex flex-wrap gap-2">
-                        {AGES.map((a) => (
-                          <button key={a} type="button" aria-pressed={p.age === a} onClick={() => set(p.key, { age: a })} className={`min-h-11 rounded-control px-4 text-[15px] font-medium transition-colors ${p.age === a ? "bg-brand text-white" : "bg-white"}`}>
-                            {a}
-                          </button>
-                        ))}
-                      </div>
-                    </fieldset>
                     <label className="grid gap-2 text-[15px] font-medium">
                       Reason
                       <select value={p.reason} onChange={(e) => set(p.key, { reason: e.target.value })} className={field}>
@@ -138,7 +126,7 @@ export default function FamilyBooking() {
             </ol>
             <button type="button" onClick={add} className="flex min-h-16 items-center justify-center gap-3 rounded-card bg-accent-light text-[17px] font-semibold text-brand transition-colors hover:bg-accent/40">
               <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-brand text-[20px] leading-none text-white">+</span>
-              Add a child, partner or parent
+              Add another person
             </button>
 
             <div className="mt-4 grid gap-4 rounded-card bg-foreground p-5 text-white sm:grid-cols-2 sm:p-7">
@@ -160,7 +148,7 @@ export default function FamilyBooking() {
               <label className="grid gap-2 text-[15px] font-medium">
                 Doctor <span className="sr-only">(optional)</span>
                 <select name="doctor" defaultValue="" className={`${field} text-foreground`}>
-                  <option value="">Whoever is free first</option>
+                  <option value="">No preference</option>
                   <option>Dr Henro Burger</option>
                   <option>Dr Henning Burger</option>
                   <option>Dr Hanekom</option>

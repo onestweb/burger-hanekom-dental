@@ -26,8 +26,8 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
 export default function BookingBand({
-  title = "Bring the whole family.",
-  text = "Book a check-up for one of you, or for all of you one after the other.",
+  title = "Request a visit with us.",
+  text = "For yourself or for several of you. Reception checks the diary and confirms the times.",
   photo = { src: "/photos/clip-1.jpg", alt: "Two dentists caring for a patient", pos: "55% 40%" },
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
@@ -68,8 +68,8 @@ export default function BookingBand({
             <Button href={whatsappHref("Hi Burger & Hanekom, I'd like to book an appointment.")} external variant="sage" size="lg">
               WhatsApp us
             </Button>
-            <a href="/visit" className="py-2 text-[17px] font-semibold underline decoration-[#bfe2d0] decoration-2 underline-offset-[6px]">
-              Book a visit
+            <a href="/#book" className="py-2 text-[17px] font-semibold underline decoration-[#bfe2d0] decoration-2 underline-offset-[6px]">
+              Book Appointment
             </a>
           </div>
         </div>

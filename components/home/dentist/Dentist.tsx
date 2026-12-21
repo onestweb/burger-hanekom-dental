@@ -32,7 +32,7 @@ import { DOCTORS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Four dentists, one practice";
-const TEXT = "Four doctors work side by side at Burger & Hanekom. Ask for the one you know, or let reception book the first one free.";
+const TEXT = "Four dentists see patients at Burger & Hanekom. Ask for the one you know, or let reception tell you who is available.";
 const TONES = [
   { bg: "#dcebe3", fg: "#16201d" },
   { bg: "#7fae97", fg: "#16201d" },
@@ -81,7 +81,7 @@ export default function Dentist() {
                 <span className={`grid transition-[grid-template-rows,opacity] duration-700 ease-site ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 lg:grid-rows-[0fr]"}`}>
                   <span className="overflow-hidden">
                     <span className="block max-w-xs pt-4 text-[16px] leading-[1.55] opacity-90">
-                      Dentist at Burger &amp; Hanekom. Ask for {d.name} by name when you book.
+                      Dentist at Burger &amp; Hanekom. Ask for {d.name} by name in your request.
                     </span>
                   </span>
                 </span>
