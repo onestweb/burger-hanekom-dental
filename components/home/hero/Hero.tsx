@@ -35,8 +35,8 @@ import { DOCTORS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const LINES = ["Four doctors.", "One family."];
-const TEXT = "Burger & Hanekom has looked after families in Doorn for years. Four dentists under one roof, so there's always someone who knows you.";
+const LINES = ["Four doctors.", "One practice."];
+const TEXT = "Four dentists at one address on Koppie Alleen Road. Ask for the one you know, or let reception tell you who is available.";
 const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "Two dentists treating a patient at the chair" };
 const CUSPS = [
   { cx: 33, cy: 34 },
@@ -116,8 +116,8 @@ export default function Hero() {
             </p>
           </div>
           <div data-up className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button href="/visit" variant="light" size="lg">
-              Book a visit
+            <Button href="/#book" variant="light" size="lg">
+              Book an Appointment
             </Button>
             <a href={`tel:${SITE.phone.tel}`} className="py-2 text-[17px] font-semibold underline decoration-[#bfe2d0] decoration-2 underline-offset-[6px]">
               {SITE.phone.display}

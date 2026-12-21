@@ -26,7 +26,7 @@ import { copyright, scrollToTop, useYear } from "./footerTools";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ABOUT = "Four dentists under one roof at 211 Koppie Alleen Road, Doorn.";
+const ABOUT = "Four dentists at 211 Koppie Alleen Road, Doorn.";
 
 /* ==================================================================
    2. FOOTER
@@ -38,7 +38,7 @@ export default function Footer() {
   const hours = [
     { d: "Monday to Friday", h: WEEK[0].closed ? "Closed" : `${WEEK[0].open} to ${WEEK[0].close}` },
     { d: "Saturday", h: WEEK[5].closed ? "Closed" : `${WEEK[5].open} to ${WEEK[5].close}` },
-    { d: "Sunday and public holidays", h: "Closed" },
+    { d: "Sunday", h: WEEK[6].closed ? "Closed" : `${WEEK[6].open} to ${WEEK[6].close}` },
   ];
   return (
     <footer className="relative z-10 -mt-24 rounded-t-[36px] bg-[rgba(234,243,239,.8)] text-foreground backdrop-blur-2xl">

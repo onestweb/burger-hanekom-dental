@@ -31,12 +31,12 @@ import { DOCTORS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const OPENING = ["A family practice,", "run by family."];
+const OPENING = ["One address,", "four dentists."];
 const BODY = [
-  "Burger & Hanekom is a general dental practice at 211 Koppie Alleen Road in Doorn. Four dentists share the building, the records and the same way of working, so whoever you see already knows your history.",
-  "We look after whole families here: children's first check-ups, grandparents' dentures, and everything in between. Every visit starts with a proper look and a plan explained in plain words, with the cost before the work.",
+  "Burger & Hanekom is a general dental practice at 211 Koppie Alleen Road in Doorn. Four dentists see patients here, and one reception helps you find a time with any of them.",
+  "A visit starts with your concerns and an examination. The dentist explains what was found and what your options are, and you can ask about costs before you decide.",
 ];
-const PHOTO = { src: "/photos/clip-1.jpg", alt: "Two dentists working together at the chair", pos: "55% 40%", caption: "Two of the four, at the chair" };
+const PHOTO = { src: "/photos/clip-1.jpg", alt: "Two dentists working together at the chair", pos: "55% 40%", caption: "Sample photo" };
 
 /* ==================================================================
    2. SECTION
@@ -73,7 +73,7 @@ export default function Practice() {
             <p className="f-head text-[22px] italic text-muted">
               With care, {DOCTORS.map((d) => d.short.split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1")}
             </p>
-            <Button href="/care">Our treatments</Button>
+            <Button href="/treatments">See the treatments</Button>
           </div>
         </div>
 

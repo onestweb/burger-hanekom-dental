@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   QUESTIONS (visit page, and the care page with its own list)
+   QUESTIONS (Home and Treatments pages)
    ------------------------------------------------------------------
    <Questions id="questions" title="..." items={[{ q, a }]} />
 

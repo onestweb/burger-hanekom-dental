@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   04 CARE FOR EVERY AGE
+   04 TREATMENTS
    ------------------------------------------------------------------
    <Services />  id="services"
 
@@ -9,7 +9,7 @@
    held like a hand of cards, fanned from one point below. Pointing
    at a card, tapping it, or using the arrows lifts it out of the
    hand, straightens it and brings it to the front; the treatment it
-   stands for is written beside the hand with its time and a link to
+   stands for is written beside the hand with a short explanation and a link to
    the full explanation. As the section arrives the hand deals itself
    open from a single stack.
 
@@ -23,19 +23,19 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import { TREATMENTS } from "@/lib/content";
+import { GROUPS, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Care for every age";
-const TEXT = "General dentistry for the whole family. Every treatment starts with a check-up and a plan you understand.";
+const TITLE = "Treatments, in plain words";
+const TEXT = "General dentistry, starting with an examination. Pick a card to see what a treatment is for.";
 const CARDS: { id: string; pic: string; pos?: string }[] = [
   { id: "check-up", pic: "teen-chat", pos: "60% 40%" },
   { id: "cleaning", pic: "teen-brush" },
   { id: "fillings", pic: "xray-teen" },
   { id: "crowns", pic: "team-monitor" },
-  { id: "children", pic: "teen-model" },
+  { id: "gums", pic: "teen-model" },
   { id: "dentures", pic: "senior-check" },
 ];
 
@@ -91,11 +91,11 @@ export default function Services() {
           <h2 id="services-h" data-up className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium tracking-[-0.03em]">{TITLE}</h2>
           <p data-up className="mt-4 max-w-md text-[18px] text-muted">{TEXT}</p>
           <div data-up className="mt-10 rounded-[28px] bg-background p-7" aria-live="polite">
-            <p className="text-[15px] font-semibold text-brand">{t.time}</p>
+            <p className="text-[15px] font-semibold text-brand">{GROUPS.find((g) => g.id === t.group)?.name}</p>
             <h3 className="mt-2 text-[28px] font-medium leading-tight tracking-[-0.02em]">{t.name}</h3>
             <p className="mt-3 text-[17px] leading-relaxed text-muted">{t.long}</p>
             <div className="mt-6 flex items-center justify-between gap-4">
-              <Link href={`/care#${t.id}`} className="text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">
+              <Link href={`/treatments#${t.id}`} className="text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">
                 More about this
               </Link>
               <div className="flex gap-2">
@@ -105,7 +105,7 @@ export default function Services() {
             </div>
           </div>
           <div data-up className="mt-8">
-            <Button href="/care">Every treatment</Button>
+            <Button href="/treatments">Every treatment</Button>
           </div>
         </div>
       </div>

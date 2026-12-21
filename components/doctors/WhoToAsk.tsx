@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   WHO SHOULD I ASK FOR? (doctors page)
+   WHO SHOULD I ASK FOR? (About Us page)
    ------------------------------------------------------------------
    <WhoToAsk />  id="who-to-ask"
 
@@ -26,26 +26,26 @@ import { whatsappHref } from "@/components/ui/site";
 const CHOICES = [
   {
     me: "I want the same dentist every time",
-    answer: "Tell reception which doctor you'd like and they keep you with them. Your next check-up is booked with the same name before you leave.", // CONFIRM
+    answer: "Name the dentist in your request. Reception will tell you which days that dentist is available.",
     ask: "Hi, I'd like to book with the same doctor I saw before. My name is ",
     photo: { src: "/photos/teen-chat.jpg", alt: "A dentist talking a young patient through his visit", pos: "45% 40%" },
   },
   {
-    me: "I just need the first open time",
-    answer: "With four doctors in the building there is usually someone free sooner. Ask for the first open time and reception will match you.",
-    ask: "Hi, I'd like the first open time with any of the doctors. My name is ",
+    me: "Any dentist is fine",
+    answer: "Say so in your request. Reception can then look across all four diaries and offer you the times that are open.",
+    ask: "Hi, I'd like an appointment with any of the dentists. My name is ",
     photo: { src: "/photos/team-xray.jpg", alt: "Two dentists checking an X-ray with a patient", pos: "50% 40%" },
   },
   {
-    me: "I'm booking for the whole family",
-    answer: "Book everyone in one message and reception will put you back to back, with one doctor or across two chairs. The visit page lets you add each person.",
-    ask: "Hi, I'd like to book check-ups for my family. We are ",
+    me: "I'm asking for more than one person",
+    answer: "Add each person to the request form on the Home page, or send one message. Reception checks the diary and confirms which times are possible.",
+    ask: "Hi, I'd like to request visits for a few of us. We are ",
     photo: { src: "/photos/teen-model.jpg", alt: "A dentist showing a teenager how to brush on a model of teeth", pos: "50% 40%" },
   },
   {
     me: "Something hurts today",
-    answer: "Call the practice first. Say it's painful and reception will find the doctor who can see you soonest.",
-    ask: "Hi, I have a sore tooth and would like to be seen as soon as possible. My name is ",
+    answer: "Call the practice and describe the problem, so reception can tell you what is possible. For serious swelling, trouble breathing or heavy bleeding, go to the nearest emergency unit or call 112.",
+    ask: "Hi, I have a sore tooth and would like to know when I can be seen. My name is ",
     photo: { src: "/photos/lamp-adjust.jpg", alt: "A dentist adjusting the lamp over a patient", pos: "50% 30%" },
   },
 ];

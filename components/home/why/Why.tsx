@@ -26,12 +26,12 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why families stay with us";
+const TITLE = "What you can expect here";
 const REASONS = [
-  { title: "Someone who knows you", text: "Four dentists share your records, so whoever you see already knows your history and your teeth.", src: "/photos/team-monitor.jpg", alt: "Two dentists going through a patient's X-ray on screen", pos: "50% 40%", bg: "#eaf3ef", fg: "#16201d" },
-  { title: "Room for the whole family", text: "Children, parents and grandparents in one practice, often booked one after the other.", src: "/photos/team-xray.jpg", alt: "Dentists talking a patient through his X-ray", pos: "40% 40%", bg: "#cfe3d8", fg: "#16201d" },
-  { title: "A plan in plain words", text: "We show you what we found and explain each option and its cost before anything is done.", src: "/photos/teen-chat.jpg", alt: "A dentist talking a young patient through his visit", pos: "60% 40%", bg: "#2e6b5e", fg: "#ffffff" },
-  { title: "Care that keeps going", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/teen-model.jpg", alt: "A dentist showing a teenager how to brush on a model", pos: "50% 40%", bg: "#16201d", fg: "#ffffff" },
+  { title: "Ask for a dentist by name", text: "Prefer someone you have seen before? Say so when you request a time, and reception will check when they are available.", src: "/photos/team-monitor.jpg", alt: "Two dentists going through a patient's X-ray on screen", pos: "50% 40%", bg: "#eaf3ef", fg: "#16201d" },
+  { title: "One request for several people", text: "Add each person to the same request. Reception checks the diary and confirms what is possible.", src: "/photos/team-xray.jpg", alt: "Dentists talking a patient through his X-ray", pos: "40% 40%", bg: "#cfe3d8", fg: "#16201d" },
+  { title: "Findings in plain words", text: "The dentist explains what was found and what each option involves, so you can ask about it before you decide.", src: "/photos/teen-chat.jpg", alt: "A dentist talking a young patient through his visit", pos: "60% 40%", bg: "#2e6b5e", fg: "#ffffff" },
+  { title: "A clear next step", text: "Before you leave, ask what should happen next, what can wait and when to come back.", src: "/photos/teen-model.jpg", alt: "A dentist showing a teenager how to brush on a model", pos: "50% 40%", bg: "#16201d", fg: "#ffffff" },
 ];
 
 /* ==================================================================
